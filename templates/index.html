@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberTrack — Trilha de Cyber Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__prompt">root@cybertrack</span><span class="topbar__cursor">:~$</span>
+    <span class="topbar__title">trilha_cyber_security</span>
+  </div>
+  <div class="topbar__overall" id="overall-readout">
+    <div class="overall__label">PROGRESSO GERAL</div>
+    <div class="overall__bar"><div class="overall__bar-fill" id="overall-bar-fill"></div></div>
+    <div class="overall__pct" id="overall-pct">0%</div>
+    <div class="overall__count" id="overall-count">0 / 0 conteúdos</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">
+    Sua trilha linear de estudo em Cyber Security. Avance módulo a módulo, marque cada
+    conteúdo como concluído e adicione novos tópicos sempre que quiser se aprofundar.
+    Tudo é salvo automaticamente em um banco SQLite local.
+  </p>
+
+  <div class="rail" id="rail">
+    <!-- módulos injetados via JS -->
+  </div>
+
+  <button class="add-module-btn" id="btn-add-module">+ Adicionar novo módulo</button>
+</main>
+
+<template id="tpl-module">
+  <section class="module">
+    <div class="module__node">
+      <div class="module__index"></div>
+    </div>
+    <div class="module__body">
+      <div class="module__header">
+        <h2 class="module__name"></h2>
+        <span class="module__badge"></span>
+      </div>
+      <p class="module__desc"></p>
+      <div class="module__progress">
+        <div class="module__progress-bar"><div class="module__progress-fill"></div></div>
+        <span class="module__progress-label"></span>
+      </div>
+      <ul class="topics"></ul>
+      <button class="add-topic-btn">+ Adicionar conteúdo</button>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-topic">
+  <li class="topic">
+    <button class="topic__check" aria-label="Marcar como concluído"></button>
+    <div class="topic__text">
+      <span class="topic__name"></span>
+      <span class="topic__desc"></span>
+    </div>
+    <button class="topic__delete" title="Remover conteúdo">✕</button>
+  </li>
+</template>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <h3 id="modal-title">Adicionar conteúdo</h3>
+    <label class="modal__label">Nome</label>
+    <input type="text" id="modal-name" placeholder="Ex: Análise de malware">
+    <label class="modal__label">Descrição (opcional)</label>
+    <textarea id="modal-desc" placeholder="Breve descrição do conteúdo"></textarea>
+    <p class="modal__error" id="modal-error"></p>
+    <div class="modal__actions">
+      <button class="modal__cancel" id="modal-cancel">Cancelar</button>
+      <button class="modal__confirm" id="modal-confirm">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
